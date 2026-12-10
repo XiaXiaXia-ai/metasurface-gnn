@@ -265,6 +265,7 @@ def analyse_ff(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--block", type=int, default=2)
     ap.add_argument("--total", type=int, default=1000)
     ap.add_argument("--root", default=r"D:\dataset_r42r5")
     ap.add_argument("--once", action="store_true")
@@ -272,8 +273,9 @@ def main():
     ap.add_argument("--seed0", type=int, default=99100)
     args = ap.parse_args()
 
-    global ROOT, N, NB, L, half
+    global ROOT, N, NB, L, half, BLOCK
     N = args.n
+    BLOCK = args.block
     NB = N // BLOCK
     L = N * P
     half = L / 2.0
