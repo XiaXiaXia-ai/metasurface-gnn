@@ -5,6 +5,15 @@ $ErrorActionPreference = 'Stop'
 $src = 'D:\DSHNESS\GNN'
 $dst = Join-Path (Split-Path $PSScriptRoot -Parent) 'cst'
 
+
+# 2026-12-17: D:\DSHNESS\GNN became a junction to this repo (same directory).
+# In that case there is nothing to snapshot -- and copying the repo into its
+# own cst/ would only pollute it.
+$repoRoot = Split-Path $PSScriptRoot -Parent
+if ((Get-Item $src -Force).Target -contains $repoRoot) {
+    Write-Output 'workspace is the repo root (junction): nothing to snapshot'
+    exit 0
+}
 if (-not (Test-Path $src)) { throw "source not found: $src" }
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 
