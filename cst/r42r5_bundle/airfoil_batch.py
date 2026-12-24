@@ -25,6 +25,7 @@ import glob
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -212,6 +213,11 @@ def main():
         print("case %04d  spec10 %8.3f  red10 %7.3f  %5.0f s" %
               (i, rec["specular_dbsm"], rec["reduction_db"], wall), flush=True)
         log(**rec)
+        # free disk space: res json + 7 ff files are saved; the per-case CST
+        # Result directory (~200 MB) is no longer needed (2026-12-23 disk full)
+        cdir = os.path.join(out, "work", "c%04d" % i)
+        if os.path.isdir(cdir):
+            shutil.rmtree(cdir, ignore_errors=True)
 
     prog.close()
     print("records: %d" % len(glob.glob(os.path.join(out, "results", "res_*.json"))), flush=True)
