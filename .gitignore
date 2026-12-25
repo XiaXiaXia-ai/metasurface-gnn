@@ -8,3 +8,6 @@ __pycache__/
 Thumbs.db
 gnn/runs/
 _tmp_spec/
+# CST working dirs inside deliverables (hundreds of MB)
+deliverables/**/_work/
+deliverables/**/*.zip
